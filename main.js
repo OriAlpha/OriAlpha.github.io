@@ -62,19 +62,19 @@ const ROLES = [
 ];
 
 const PROJECTS = [
-  { name: 'DeFuel', lang: 'TypeScript', updated: '2026-09-27', featured: true,
+  { name: 'DeFuel', lang: 'TypeScript', updated: '2026-11-12', featured: true, maintained: true,
     url: 'https://defuel.vercel.app/',
     what: 'Real-time German fuel and EV charging price intelligence backed by an ML forecasting engine. Predicts intraday price curves to pinpoint optimal fill-up windows, with route planning and vehicle telemetry.' },
 
-  { name: 'AutoDistiller', lang: 'Python', updated: '2026-08-30', featured: true,
-    url: 'https://github.com/OriAlpha/autodistiller',
-    what: 'Automatically finds the best LLM deployment config for your hardware and quality constraints. Compresses candidates (AWQ, FP8, INT8), evaluates accuracy retention, and benchmarks in real vLLM/llama.cpp servers.' },
-
-  { name: 'Autotrainer', lang: 'Python', updated: '2026-08-30', featured: true,
+  { name: 'Autotrainer', lang: 'Python', updated: '2026-11-09', featured: true, maintained: true,
     url: 'https://github.com/OriAlpha/Autotrainer',
     what: 'Hand it a model and data. It finds the hardware, picks the distribution strategy, and infers the loss, optimizer and schedule. PyTorch DDP and Slurm multi-node through one API.' },
 
-  { name: 'InfraSight', lang: 'JavaScript', updated: '2026-08-27', featured: true,
+  { name: 'AutoDistiller', lang: 'Python', updated: '2026-11-01', featured: true,
+    url: 'https://github.com/OriAlpha/autodistiller',
+    what: 'Automatically finds the best LLM deployment config for your hardware and quality constraints. Compresses candidates (AWQ, FP8, INT8), evaluates accuracy retention, and benchmarks in real vLLM/llama.cpp servers.' },
+
+  { name: 'InfraSight', lang: 'JavaScript', updated: '2026-10-07', featured: true, maintained: true,
     url: 'https://github.com/OriAlpha/InfraSight',
     what: 'A transparent proxy that watches LLM, RAG and agent traffic. Request logs, PII masking, conversation replay, nested agent traces and LLM-as-a-judge scoring.' },
 
@@ -86,7 +86,7 @@ const PROJECTS = [
     url: 'https://github.com/OriAlpha/PivotDesk',
     what: 'Live pivot-point dashboard for NSE stocks. Daily pivots roll forward from each closed session, with a swing panel of moving averages, RSI, MACD and ATR.' },
 
-  { name: 'Percentify', lang: 'Kotlin', updated: '2026-07-30', featured: true,
+  { name: 'Percentify', lang: 'Kotlin', updated: '2026-09-21', featured: true,
     url: 'https://github.com/OriAlpha/Percentify',
     what: 'Minimalist percentage and proportion calculator for Android built with Kotlin and Jetpack Compose.' },
 
@@ -164,7 +164,7 @@ items.forEach((p, i) => {
   p.stamp = d.toLocaleDateString('en-GB', { month: 'short', year: 'numeric', timeZone: 'UTC' });
   p.year = d.getUTCFullYear();
   const days = (now - d) / DAY;
-  p.state = days < 60 ? 'run' : days < 365 ? 'idle' : 'done';
+  p.state = p.maintained || days < 60 ? 'run' : days < 365 ? 'idle' : 'done';
   p.stateLabel = { run: 'RUNNING', idle: 'IDLE', done: 'COMPLETED' }[p.state];
 });
 
