@@ -82,7 +82,7 @@ const PROJECTS = [
     url: 'https://github.com/OriAlpha/SlurmGenie',
     what: 'An offline copilot for Slurm GPU clusters. Diagnoses failed jobs, watches GPU utilization, rewrites sbatch scripts. Installs air-gapped.' },
 
-  { name: 'PivotDesk', lang: 'Python', updated: '2026-08-05', featured: true,
+  { name: 'PivotDesk', lang: 'Python', updated: '2026-08-05', featured: true, completed: true,
     url: 'https://github.com/OriAlpha/PivotDesk',
     what: 'Live pivot-point dashboard for NSE stocks. Daily pivots roll forward from each closed session, with a swing panel of moving averages, RSI, MACD and ATR.' },
 
@@ -90,11 +90,11 @@ const PROJECTS = [
     url: 'https://github.com/OriAlpha/Percentify',
     what: 'Minimalist percentage and proportion calculator for Android built with Kotlin and Jetpack Compose.' },
 
-  { name: 'Pokerhoster', lang: 'JavaScript', updated: '2026-04-22', featured: true,
+  { name: 'Pokerhoster', lang: 'JavaScript', updated: '2026-04-22', featured: true, completed: true,
     url: 'https://github.com/OriAlpha/Pokerhoster',
     what: 'Chip and point tracking for home poker nights, with a Texas Hold’em rules reference. Vanilla JS and Vite, no framework.' },
 
-  { name: 'The Vault', lang: 'Python', updated: '2026-02-08', featured: true,
+  { name: 'The Vault', lang: 'Python', updated: '2026-02-08', featured: true, completed: true,
     url: 'https://github.com/OriAlpha/Local-RAG-System',
     what: 'Local RAG that never leaves the machine. Ollama for generation, FAISS for millisecond retrieval, two models racing side by side, optional OCR for scans.' },
 
@@ -164,7 +164,7 @@ items.forEach((p, i) => {
   p.stamp = d.toLocaleDateString('en-GB', { month: 'short', year: 'numeric', timeZone: 'UTC' });
   p.year = d.getUTCFullYear();
   const days = (now - d) / DAY;
-  p.state = p.maintained || days < 60 ? 'run' : days < 365 ? 'idle' : 'done';
+  p.state = p.completed ? 'done' : (p.maintained || days < 60) ? 'run' : days < 365 ? 'idle' : 'done';
   p.stateLabel = { run: 'RUNNING', idle: 'IDLE', done: 'COMPLETED' }[p.state];
 });
 
