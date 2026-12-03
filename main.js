@@ -19,14 +19,10 @@ const ROLES = [
     notes: [
       'Architected and deployed private agentic RAG and automated summarization pipelines for clinical studies.',
       'Engineered AutoTrainer to automate hardware detection and distribute training across multi-GPU setups and Slurm HPC clusters.',
-      'Scaled workloads using PyTorch DDP/FSDP, mixed precision (AMP/TF32), and automated hyperparameter optimization.',
-      'Orchestrated large-scale ML workloads on Slurm HPC clusters with containerized CI/CD deployment.',
-      'Custom deep learning model training and fine-tuning using PyTorch.',
-      'Administered Linux-based HPC infrastructure, managing Slurm clusters, compute nodes, partitions, job scheduling, and multi-user GPU access.',
-      'Managed NVIDIA GPU resources, CUDA environments, and GPU allocation across shared compute nodes.',
-      'Developed and maintained CI/CD workflows using GitHub Actions, supporting automated builds, testing, and software integration with CMake and Docker.',
-      'Built GPU-accelerated AI/ML workflows using Python, PyTorch, TensorFlow, and YOLO for model training and evaluation.',
-      'Managed storage infrastructure using TrueNAS, ZFS, network shares, ACLs, and permissions for large-scale research data.',
+      'Trained and fine-tuned custom deep learning models using Python, PyTorch, TensorFlow, and YOLO, scaling workloads with DDP/FSDP, mixed precision (AMP/TF32), and automated hyperparameter optimization.',
+      'Administered Linux-based HPC infrastructure, managing Slurm clusters, compute nodes, partitions, job scheduling, CUDA environments, and multi-user NVIDIA GPU allocation.',
+      'Managed storage infrastructure using TrueNAS and ZFS, configuring network shares, ACLs, and permissions for large-scale research data.',
+      'Developed and maintained containerized CI/CD workflows with GitHub Actions, Docker, and CMake for automated builds, testing, and software deployment.',
       'Developed Python-based PACS/DICOM automation workflows for medical imaging retrieval, patient ID matching, data validation, and pseudonymization.'
     ]
   },
